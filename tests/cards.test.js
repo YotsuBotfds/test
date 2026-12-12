@@ -164,6 +164,7 @@ import { escapeHtml } from '../js/utils.js';
 
 describe('Cards Module - Core Functions', () => {
   beforeEach(() => {
+    globalThis.localStorage = mockStorage;
     mockStorage.clear();
   });
 
@@ -217,7 +218,7 @@ describe('Cards Module - Core Functions', () => {
       const dirtyDesc = 'Learn <img src=x onerror="alert(1)"> to survive';
       const clean = escapeHtml(dirtyDesc);
 
-      expect(clean).not.toContain('onerror');
+      expect(clean).toBe('Learn &lt;img src=x onerror=&quot;alert(1)&quot;&gt; to survive');
       expect(clean).not.toContain('<img');
     });
   });

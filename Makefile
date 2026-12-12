@@ -7,7 +7,7 @@ help:
 	@echo "Available targets:"
 	@echo "  build          - Build the application (minify CSS, process assets)"
 	@echo "  test           - Run the test suite"
-	@echo "  dev            - Start development server (port 8000)"
+	@echo "  dev            - Start Express helper (port 3000)"
 	@echo "  check          - Check bundle sizes against budgets"
 	@echo "  clean          - Remove build artifacts"
 	@echo "  install        - Install dependencies"

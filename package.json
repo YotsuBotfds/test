@@ -1,18 +1,32 @@
 {
   "name": "local-test-server",
   "version": "1.0.0",
-  "description": "Simple Express server for local testing",
+  "description": "Static compendium build tools and separate Express test server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "npm install && npm start",
     "audit": "npm audit --production",
-    "test": "node tests/test-runner.js"
+    "test": "node tests/test-runner.js",
+    "build": "node scripts/build.js",
+    "build:css": "node scripts/minify-css.js",
+    "build:js": "node scripts/minify-js.js",
+    "build:validate": "node scripts/validate.js",
+    "build:cache": "bash build.sh",
+    "check-sizes": "node scripts/check-sizes.js",
+    "test:links": "node --test scripts/local-link.test.cjs"
   },
-  "keywords": ["express", "server", "testing"],
+  "keywords": [
+    "express",
+    "server",
+    "testing"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "terser": "^5.51.3"
   }
 }

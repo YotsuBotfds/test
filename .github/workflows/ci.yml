@@ -6,20 +6,23 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [ 18.x ]
+        node-version: [ 24.x ]
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -34,6 +37,9 @@ jobs:
       - name: Run CSS minification
         run: npm run build:css
         continue-on-error: false
+
+      - name: Test local link resolution
+        run: npm run test:links
 
       - name: Run tests
         run: npm test
@@ -62,7 +68,7 @@ jobs:
 
       - name: Upload build artifacts (on failure for debugging)
         if: failure()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: build-artifacts
           path: |

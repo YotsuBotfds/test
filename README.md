@@ -1,17 +1,31 @@
-# Local Test Server
+# Static compendium and local test server
+
+The offline site is at the repository root. Its files include `index.html`,
+`sw.js`, `guides/`, `js/` and `data/`. The Express helper serves only
+`public/`. See [CHANGELOG.md](CHANGELOG.md) for the site history.
+
+## Maintenance
+
+Use Node 24 and `npm ci`. Run `npm test`, `npm run build`,
+`npm run build:validate` and `npm run check-sizes` separately. Validation
+reports missing local files. The size check enforces the original budgets.
+After adding or renaming site files, run `npm run build:cache` and review
+the generated service worker change before committing it.
+
+## Local test server
 
 A simple Express.js server for local testing of static files and basic APIs.
 
-## Setup
+### Setup
 
 1. Make sure you have [Node.js](https://nodejs.org/) installed
 2. Navigate to this directory in your terminal
 3. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
-## Running the Server
+### Running the Server
 
 Start the server with:
 ```bash
@@ -20,7 +34,7 @@ npm start
 
 The server will run at `http://localhost:3000`
 
-## Project Structure
+### Express helper files
 
 ```
 .
@@ -31,7 +45,7 @@ The server will run at `http://localhost:3000`
 └── README.md         # This file
 ```
 
-## Features
+### Features
 
 - ✅ Serves static files (HTML, CSS, JS, images, etc.) from the `public/` directory
 - ✅ JSON parsing for API requests
@@ -39,7 +53,7 @@ The server will run at `http://localhost:3000`
 - ✅ Automatic routing to `index.html` for SPA support
 - ✅ Graceful shutdown with Ctrl+C
 
-## Example Usage
+### Example Usage
 
 1. Create a `public` directory:
    ```bash
@@ -55,13 +69,13 @@ The server will run at `http://localhost:3000`
 
 4. Visit `http://localhost:3000` in your browser
 
-## API Endpoints
+### API Endpoints
 
 - `GET /api/health` - Returns server status
   ```json
   { "status": "ok", "timestamp": "2024-01-15T10:30:00.000Z" }
   ```
 
-## Stopping the Server
+### Stopping the Server
 
 Press `Ctrl+C` in your terminal to stop the server.

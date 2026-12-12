@@ -66,6 +66,7 @@ import * as storage from '../js/storage.js';
 
 describe('Learning Paths Module - Core Functions', () => {
   beforeEach(() => {
+    globalThis.localStorage = mockStorage;
     mockStorage.clear();
   });
 
@@ -228,7 +229,7 @@ describe('Learning Paths Module - Core Functions', () => {
       const path2Percentage = Math.round((path2Completed / paths[1].guides.length) * 100);
 
       expect(path1Percentage).toBe(50);
-      expect(path2Percentage).toBe(66);
+      expect(path2Percentage).toBe(67); // Math.round(2 / 3 * 100)
     });
   });
 
@@ -482,7 +483,9 @@ describe('Learning Paths Module - Core Functions', () => {
       }).length;
       const overallPercentage = Math.round((totalCompleted / totalGuides) * 100);
 
-      expect(overallPercentage).toBe(57);
+      expect(totalCompleted).toBe(4);
+      expect(totalGuides).toBe(6);
+      expect(overallPercentage).toBe(67);
     });
   });
 
