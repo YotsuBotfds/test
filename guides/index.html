@@ -165,29 +165,29 @@
  margin-bottom: 1rem;
  font-size: 0.9rem;
  }
- .badge {
+ .guide-meta > span {
  padding: 0.3rem 0.6rem;
  border-radius: 4px;
  font-size: 0.8rem;
  font-weight: bold;
  }
- .badge-difficulty {
+ .guide-meta .level {
  background: var(--surface);
  color: var(--text);
  }
- .badge-beginner {
+ [data-difficulty="beginner"] .level {
  background: #4a9d6f;
  color: #fff;
  }
- .badge-intermediate {
+ [data-difficulty="intermediate"] .level {
  background: #c4a747;
  color: #1a2e1a;
  }
- .badge-advanced {
+ [data-difficulty="advanced"] .level {
  background: #c94444;
  color: #fff;
  }
- .badge-time {
+ .guide-meta > span:not(.level) {
  background: var(--surface);
  color: var(--muted);
  }
@@ -198,12 +198,12 @@
  margin-bottom: 1rem;
  line-height: 1.5;
  }
- .guide-footer {
- display: flex;
- justify-content: space-between;
- align-items: center;
+ .guide-header > div:last-child { flex: 1; }
+ .guide-card::after {
+ content: "→ Learn More";
+ text-align: right;
  font-size: 0.85rem;
- color: var(--muted);
+ color: var(--accent2);
  border-top: 1px solid var(--border);
  padding-top: 0.75rem;
  }
@@ -579,20 +579,16 @@
  <a href="acetylene-carbide-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Acetylene &amp; Carbide Production</div>
  <div class="guide-id">ID: GD-185</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Calcium carbide synthesis, portable acetylene lamps, welding/cutting torch setup. EXTREME RISK — comprehensive safety protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -602,20 +598,16 @@
  <a href="advanced-materials.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Advanced Materials &amp; Industrial Chemistry</div>
  <div class="guide-id">ID: GD-162</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Rubber, plastics, petroleum refining, refrigeration, advanced alloys, industrial processes, and synthetic materials.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -625,38 +617,30 @@
  <a href="plant-breeding-seed-saving.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Plant Breeding &amp; Seed Saving</div>
  <div class="guide-id">ID: GD-245</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Advanced genetics and techniques for crop improvement across generations</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="soil-science-remediation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌍</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Soil Science &amp; Land Remediation</div>
  <div class="guide-id">ID: GD-249</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Building fertile ground for civilization reconstruction</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -666,20 +650,16 @@
  <a href="agriculture.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌾</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Agriculture &amp; Gardening</div>
  <div class="guide-id">ID: GD-064</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Seed saving, crop rotation, companion planting, soil management, composting, pest control, and seasonal planning.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -689,20 +669,16 @@
  <a href="alkali-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Alkali &amp; Soda Production</div>
  <div class="guide-id">ID: GD-178</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Potash, lime kilns, LeBlanc/Solvay processes, caustic soda, waterglass, and industrial applications.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -712,20 +688,16 @@
  <a href="ammonia-synthesis-simplified.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">⚗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Ammonia Synthesis (Simplified)</div>
  <div class="guide-id">ID: GD-187</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Small-scale Haber-Bosch process. Hydrogen from electrolysis, nitrogen from air, catalyst preparation. Critical for fertilizer.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -735,20 +707,16 @@
  <a href="anesthesia-pain.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💉</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Anesthesia &amp; Pain Management</div>
  <div class="guide-id">ID: GD-050</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Local anesthesia, herbal sedatives, nerve blocks, non-pharmacological pain control techniques</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -758,38 +726,30 @@
  <a href="animal-husbandry.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐄</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Animal Husbandry &amp; Veterinary</div>
  <div class="guide-id">ID: GD-067</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Livestock care, breeding, poultry, beekeeping, draft animals, veterinary first aid, and pasture management.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="animal-tracking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐾</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Animal Tracking &amp; Wilderness Signs</div>
  <div class="guide-id">ID: GD-028</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Track identification, scat analysis, gait patterns, trail reading, bird language, predator signs, and wilderness awareness.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -799,20 +759,16 @@
  <a href="aquaculture.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐟</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Aquaculture &amp; Fish Farming</div>
  <div class="guide-id">ID: GD-068</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Pond construction, fish species selection, feeding, breeding, aquaponics, harvesting, and shellfish farming.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -822,20 +778,16 @@
  <a href="archery-crossbows.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏹</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Archery &amp; Crossbows</div>
  <div class="guide-id">ID: GD-153</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bow and arrow construction, crossbow design, ammunition, accuracy training, maintenance, and hunting applications.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -845,20 +797,16 @@
  <a href="archival-records.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🗂️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Records &amp; Archives</div>
  <div class="guide-id">ID: GD-196</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Record keeping, document preservation, archival standards, indexing, cataloging, and information management systems.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -868,20 +816,16 @@
  <a href="astronomy-calendar.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌌</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Astronomy &amp; Calendar Systems</div>
  <div class="guide-id">ID: GD-141</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Star maps, constellations, solar/lunar calendars, eclipse prediction, planet identification, and building instruments.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -891,20 +835,16 @@
  <a href="automotive-alternator-repurposing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Alternator Repurposing</div>
  <div class="guide-id">ID: GD-183</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Converting car alternators to wind/hydro generators, arc welders, and battery chargers.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -914,20 +854,16 @@
  <a href="basketry-cordage.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧺</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Basketry, Cordage &amp; Fiber Crafts</div>
  <div class="guide-id">ID: GD-128</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Basket weaving, rope making, cordage from natural fibers, net making, and fiber craft techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -937,20 +873,16 @@
  <a href="battery-restoration.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Battery Restoration &amp; Reconditioning</div>
  <div class="guide-id">ID: GD-211</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lead-acid desulfation, electrolyte replacement, NiCd reconditioning, building batteries from scratch, and cold-weather optimization.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -960,20 +892,16 @@
  <a href="bearing-manufacturing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bearing Manufacturing</div>
  <div class="guide-id">ID: GD-172</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Ball bearings, journal bearings, bronze alloys, lubrication theory, fitting tolerances, and failure mode analysis.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -983,20 +911,16 @@
  <a href="beekeeping.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐝</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Beekeeping &amp; Apiculture</div>
  <div class="guide-id">ID: GD-070</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hive construction, bee biology, honey harvesting, pollination, swarm management, disease prevention, and apiary logistics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1006,20 +930,16 @@
  <a href="bicycle-construction.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚲</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bicycle Construction &amp; Repair</div>
  <div class="guide-id">ID: GD-115</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Frame building, wheel truing, chain drives, gear ratios, tire repair, and bicycle-powered tools and transport.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1029,20 +949,16 @@
  <a href="marine-biology-ocean.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Marine Biology &amp; Ocean Resources</div>
  <div class="guide-id">ID: GD-238</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Essential survival knowledge for post-collapse resilience.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1052,20 +968,16 @@
  <a href="blackpowder-blasting.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Black Powder &amp; Blasting</div>
  <div class="guide-id">ID: GD-152</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Black powder production, formulation, safety protocols, blasting techniques, mining explosives, and demolition procedures.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1075,20 +987,16 @@
  <a href="blood-medicine.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🩸</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Blood Medicine &amp; Transfusion</div>
  <div class="guide-id">ID: GD-046</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Field blood typing (ABO/Rh), emergency transfusion protocols, blood storage, IV fluid preparation, and hemorrhage management.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1098,20 +1006,16 @@
  <a href="bookbinding-printing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📕</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bookbinding, Printing &amp; Knowledge Preservation</div>
  <div class="guide-id">ID: GD-193</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Book binding techniques, printing presses, ink production, manuscript preservation, library organization, and record keeping.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1121,20 +1025,16 @@
  <a href="bridges-dams.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌉</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bridges, Dams &amp; Infrastructure</div>
  <div class="guide-id">ID: GD-110</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bridge types, dam construction, retaining walls, aqueducts, structural engineering, load calculations, and water management.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1144,20 +1044,16 @@
  <a href="burn-treatment.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🩹</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Burn Treatment &amp; Management</div>
  <div class="guide-id">ID: GD-052</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Burn classification, Rule of Nines, Parkland formula fluid resuscitation, escharotomy, skin grafting, and rehabilitation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1167,20 +1063,16 @@
  <a href="butchering.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🥩</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Butchering &amp; Meat Processing</div>
  <div class="guide-id">ID: GD-075</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Animal slaughter, meat cutting, butchery techniques, preservation, offal uses, and food safety protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1190,20 +1082,16 @@
  <a href="cartography-mapmaking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🗺️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Cartography &amp; Mapmaking</div>
  <div class="guide-id">ID: GD-148</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Surveying, triangulation, map projection, terrain mapping, nautical charts, and geographic information systems from scratch.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1213,20 +1101,16 @@
  <a href="census-vital-records.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Census &amp; Vital Records</div>
  <div class="guide-id">ID: GD-208</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Birth/death certificates, population tracking, household surveys, skill registries, health records, and property documentation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1236,20 +1120,16 @@
  <a href="charcoal-fuels.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Charcoal &amp; Fuels</div>
  <div class="guide-id">ID: GD-131</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Charcoal production, coal making, fuel sources, biomass energy, biochar, and energy storage methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1259,110 +1139,86 @@
  <a href="biogas-production.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">⚗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Biogas Production</div>
  <div class="guide-id">ID: GD-223</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Generate methane and carbon dioxide through anaerobic digestion of organic waste - renewable fuel for cooking, heating, and electricity</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="chemical-safety.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">⚠️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Chemical Safety</div>
  <div class="guide-id">ID: GD-227</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Essential protocols for handling, storing, and responding to hazardous materials - preventing accidents and chemical injury</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="chemistry-fundamentals.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚛️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Chemistry from Scratch</div>
  <div class="guide-id">ID: GD-158</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Elements, compounds, reactions, acids &amp; bases, making key chemicals, periodic table, and industrial chemistry basics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="heat-management.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Heat Management</div>
  <div class="guide-id">ID: GD-234</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Master passive heating/cooling, thermal mass, insulation, fire safety, and prevent heat-related injuries during survival situations</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="pressure-vessels.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🫖</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pressure Vessels</div>
  <div class="guide-id">ID: GD-246</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Design and construct safe pressure vessels - steam boilers, gas accumulators, autoclaves - with proper materials, safety factors, and valve systems</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="thermal-energy-storage.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🌡️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Thermal Energy Storage</div>
  <div class="guide-id">ID: GD-253</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Capturing, storing, and using heat for off-grid living</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1372,20 +1228,16 @@
  <a href="chlorine-bleach-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Chlorine &amp; Bleach Production</div>
  <div class="guide-id">ID: GD-180</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Chloralkali electrolysis, sodium/calcium hypochlorite, water treatment dosing, and safety protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1395,20 +1247,16 @@
  <a href="clockmaking-precision.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⏰</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Clockmaking &amp; Precision Mechanics</div>
  <div class="guide-id">ID: GD-164</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Clock design, gear cutting, escapements, pendulums, timekeeping, mechanical watches, and precision instruments.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1418,20 +1266,16 @@
  <a href="community-organizing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🤝</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Community Organizing &amp; Leadership</div>
  <div class="guide-id">ID: GD-201</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Community building, democratic process, volunteer coordination, mutual aid, resource sharing, and grassroots governance.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1441,20 +1285,16 @@
  <a href="computing-logic.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">💻</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Computing &amp; Logic</div>
  <div class="guide-id">ID: GD-163</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Binary math, logic gates, mechanical computing, transistors, programming concepts, and the path to digital technology.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1464,20 +1304,16 @@
  <a href="construction.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Construction &amp; Carpentry</div>
  <div class="guide-id">ID: GD-094</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Joinery, timber framing, earthen building, roofing, foundations, tool use, and structural engineering basics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1487,20 +1323,16 @@
  <a href="cryptography-codes.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔐</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Cryptography &amp; Codes</div>
  <div class="guide-id">ID: GD-147</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Cipher systems, code books, one-time pads, steganography, secure communications, and intelligence tradecraft.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1510,20 +1342,16 @@
  <a href="knowledge-preservation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📚</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Knowledge Preservation &amp; Transmission</div>
  <div class="guide-id">ID: GD-237</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Off-Grid Civilization Compendium</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1533,20 +1361,16 @@
  <a href="dairy-processing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🥛</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Dairy Processing</div>
  <div class="guide-id">ID: GD-071</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Milk production, butter making, cheese production, yogurt, cream separation, storage, and dairy herd management.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1556,20 +1380,16 @@
  <a href="dental-prosthetics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Dental Prosthetics &amp; Denture Making</div>
  <div class="guide-id">ID: GD-061</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Impression taking, stone models, vulcanite &amp; acrylic denture bases, tooth fabrication, fitting, and adhesive formulation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1579,38 +1399,30 @@
  <a href="dentistry-midwifery.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Dentistry &amp; Midwifery</div>
  <div class="guide-id">ID: GD-033</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Dental care without dentists, tooth extraction, filling cavities, childbirth, midwifery, neonatal care, and women&#039;s health.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="dentistry-restorative.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Restorative Dentistry</div>
  <div class="guide-id">ID: GD-055</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Temporary/permanent fillings, extraction mechanics, nerve blocks, abscess drainage, and improvised dental tools.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1620,20 +1432,16 @@
  <a href="disaster-triage.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Disaster Triage &amp; MCI</div>
  <div class="guide-id">ID: GD-029</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">START/JumpSTART triage systems, mass casualty incident management, field hospital setup, and resource allocation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1643,20 +1451,16 @@
  <a href="dogs-working-animals.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐕</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Working Dogs &amp; Animals</div>
  <div class="guide-id">ID: GD-155</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Dog training, herding, protection, working livestock, animal behavior, and domesticated animal partnerships.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1666,20 +1470,16 @@
  <a href="double-entry-bookkeeping.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Double-Entry Bookkeeping</div>
  <div class="guide-id">ID: GD-206</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Ledger setup, debits &amp; credits, journal entries, trial balance, financial statements, and barter economy accounting.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1689,20 +1489,16 @@
  <a href="draft-animals.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Draft Animals &amp; Working Livestock</div>
  <div class="guide-id">ID: GD-101</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Horse training, oxen, mules, harness making, pack animal care, working techniques, and transportation logistics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1712,20 +1508,16 @@
  <a href="dyeing-pigments.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Dyeing, Pigments &amp; Paint</div>
  <div class="guide-id">ID: GD-130</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Natural dye extraction, pigment production, paint formulation, color chemistry, and dyeing techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1735,20 +1527,16 @@
  <a href="economics-trade.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💰</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Economics &amp; Trade</div>
  <div class="guide-id">ID: GD-194</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Currency systems, markets, trade routes, pricing, accounting, taxation, and economic organization.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1758,20 +1546,16 @@
  <a href="education-teaching.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📚</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Education &amp; Knowledge Transfer</div>
  <div class="guide-id">ID: GD-190</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Teaching methods, literacy programs, apprenticeship systems, curriculum design, libraries, and preserving knowledge.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1781,20 +1565,16 @@
  <a href="electric-motor-rewinding.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔌</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Electric Motor Rewinding</div>
  <div class="guide-id">ID: GD-182</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Motor diagnosis, winding data recording, slot insulation, hand winding, varnishing, and alternator conversion.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1804,20 +1584,16 @@
  <a href="electricity.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Electricity &amp; Magnetism</div>
  <div class="guide-id">ID: GD-160</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Batteries from scratch, generators, motors, circuits, telegraph, transformers, and basic electronics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1827,20 +1603,16 @@
  <a href="electrolysis-chloralkali.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Electrolysis &amp; Chloralkali Process</div>
  <div class="guide-id">ID: GD-186</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Brine electrolysis for NaOH, hydrogen, and chlorine. Mercury/diaphragm/membrane cells. Unlocks bleach, PVC, pharmaceuticals.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1850,20 +1622,16 @@
  <a href="emergency-dental.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Emergency Dental Procedures</div>
  <div class="guide-id">ID: GD-047</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Tooth extraction, temporary fillings, abscess drainage, local anesthesia nerve blocks, dental tool improvisation, and preventive care.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1873,20 +1641,16 @@
  <a href="energy-systems.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Energy Systems</div>
  <div class="guide-id">ID: GD-096</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Water wheels, windmills, steam engines, micro-hydro, wood gasification, biogas, and power generation from scratch.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1896,20 +1660,16 @@
  <a href="engineering-repair.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Engineering &amp; Repair</div>
  <div class="guide-id">ID: GD-095</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Mechanical systems, electrical wiring, plumbing, small engine repair, welding basics, and troubleshooting.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1919,20 +1679,16 @@
  <a href="entertainment.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Entertainment &amp; Culture</div>
  <div class="guide-id">ID: GD-191</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Musical instruments, games, sports, storytelling, theater, art, poetry, puzzles, and maintaining morale.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1942,20 +1698,16 @@
  <a href="ether-chloroform-synthesis.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Field Anesthesia &amp; Pain Management</div>
  <div class="guide-id">ID: GD-058</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Historical anesthetic methods, nerve blocks, herbal analgesics, patient monitoring, and non-chemical pain management for field surgery.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1965,20 +1717,16 @@
  <a href="famine-crops.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌾</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Famine &amp; Emergency Crops</div>
  <div class="guide-id">ID: GD-087</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Ultra-hardy crops: cassava, sorghum, amaranth, moringa, chia, buckwheat. Calorie yields and detoxification.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -1988,20 +1736,16 @@
  <a href="feminine-hygiene-production.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🩺</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Feminine Hygiene Manufacturing</div>
  <div class="guide-id">ID: GD-063</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Reusable cloth pads, menstrual cup molding, sanitization protocols, emergency alternatives, and menstrual health education.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2011,20 +1755,16 @@
  <a href="fermentation-baking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🍞</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Fermentation &amp; Baking</div>
  <div class="guide-id">ID: GD-066</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Sourdough, breadmaking, vinegar, alcohol production, yogurt, cheese, sauerkraut, and fermented beverages.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2034,20 +1774,16 @@
  <a href="fire-suppression.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Fire Suppression &amp; Wildland Fire</div>
  <div class="guide-id">ID: GD-031</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Fire behavior, wildland/structural firefighting, firebreaks, pumps, controlled burns, and community response.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2057,20 +1793,16 @@
  <a href="flight-balloons.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎈</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Flight, Balloons &amp; Kites</div>
  <div class="guide-id">ID: GD-145</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hot air balloons, kite making, aerodynamics, lighter-than-air principles, and experimental flight systems.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2080,38 +1812,30 @@
  <a href="food-preservation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🫙</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Food Preservation</div>
  <div class="guide-id">ID: GD-065</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Canning, smoking, drying, salting, fermentation, root cellaring, and long-term food storage techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="food-rationing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Food Rationing &amp; Nutrition</div>
  <div class="guide-id">ID: GD-089</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Calorie budgeting, nutrient optimization, rationing systems, deficiency disease prevention, and supply duration.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2121,20 +1845,16 @@
  <a href="foraging-hunting.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🏹</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Foraging, Hunting &amp; Fishing</div>
  <div class="guide-id">ID: GD-025</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Wild edible plants, trapping, snaring, bow hunting, fishing techniques, insect eating, and game processing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2144,20 +1864,16 @@
  <a href="forestry.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌲</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Forestry &amp; Timber Management</div>
  <div class="guide-id">ID: GD-069</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Tree ID, sustainable harvesting, coppicing, felling technique, lumber processing, seasoning, and forest management plans.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2167,20 +1883,16 @@
  <a href="foundry-casting.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Foundry &amp; Metal Casting</div>
  <div class="guide-id">ID: GD-132</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Furnace construction, mold making, sand casting, lost-wax process, alloy formulation, and casting defect analysis.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2190,20 +1902,16 @@
  <a href="glass-ceramics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏺</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Glass, Optics &amp; Ceramics</div>
  <div class="guide-id">ID: GD-123</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Glassmaking from sand, lens grinding, kiln construction, pottery, brickmaking, glazing, and optical instruments.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2213,20 +1921,16 @@
  <a href="glue-adhesives.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Glue &amp; Adhesives</div>
  <div class="guide-id">ID: GD-135</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hide glue, casein, plant-based adhesives, waterproof formulations, epoxy alternatives, and bonding techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2236,20 +1940,16 @@
  <a href="governance.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏛️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Governance &amp; Community</div>
  <div class="guide-id">ID: GD-189</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Community organization, leadership, trade &amp; barter, currency, law, conflict resolution, and rebuilding institutions.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2259,20 +1959,16 @@
  <a href="grain-milling.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌾</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Grain Milling &amp; Processing</div>
  <div class="guide-id">ID: GD-080</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Millstone dressing, flour production, grain cleaning, sifting, hand mills, water-powered mills, and grain storage.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2282,20 +1978,16 @@
  <a href="greenhouse-coldframe.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Greenhouses &amp; Cold Frames</div>
  <div class="guide-id">ID: GD-085</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Greenhouse construction, cold frame design, season extension, temperature control, glazing, and protected cultivation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2305,20 +1997,16 @@
  <a href="gunsmithing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Gunsmithing &amp; Firearms</div>
  <div class="guide-id">ID: GD-133</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Barrel making, lock mechanisms, stock fitting, ammunition, maintenance, repair, and blackpowder firearms construction.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2328,20 +2016,16 @@
  <a href="ham-radio.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Ham Radio &amp; Communications</div>
  <div class="guide-id">ID: GD-139</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Radio operation, frequency references, antenna building, Morse code, emergency comms protocols, and radio repair.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2351,20 +2035,16 @@
  <a href="herbal-antibiotics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Herbal Antibiotics &amp; Natural Medicine</div>
  <div class="guide-id">ID: GD-040</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Antimicrobial plants, preparation methods, dosing protocols, infection treatment without pharmaceuticals, and natural antiseptics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2374,20 +2054,16 @@
  <a href="herbalism.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌿</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Herbalism &amp; Medicinal Plants</div>
  <div class="guide-id">ID: GD-034</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">20 essential medicinal plants, preparation methods, dosage, growing a medicine garden, herbal first aid, and pharmacopeia.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2397,20 +2073,16 @@
  <a href="home-management.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Home Management</div>
  <div class="guide-id">ID: GD-195</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Household organization, resource management, budgeting, cleaning, cooking, family health, and domestic planning.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2420,20 +2092,16 @@
  <a href="homestead-chemistry.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧪</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Homestead Chemistry</div>
  <div class="guide-id">ID: GD-122</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Soap making, candle making, cleaning products, tanning &amp; leatherwork, natural adhesives, and basic chemistry.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2443,20 +2111,16 @@
  <a href="hoof-care-farriery.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Hoof Care &amp; Farriery</div>
  <div class="guide-id">ID: GD-093</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hoof anatomy, trimming, hot/cold shoeing, laminitis treatment, corrective shoeing, and forging farrier tools.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2466,20 +2130,16 @@
  <a href="hydroelectric.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Hydroelectric Power</div>
  <div class="guide-id">ID: GD-116</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Turbine types (Pelton, Francis, Kaplan), penstock design, micro/pico-hydro, waterwheels, and generator selection.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2489,20 +2149,16 @@
  <a href="indoor-farming.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Indoor &amp; Hydroponic Farming</div>
  <div class="guide-id">ID: GD-088</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hydroponics (DWC, NFT, Kratky), aeroponics, aquaponics at scale, vertical farming, lighting, and nutrients.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2512,20 +2168,16 @@
  <a href="infectious-disease.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Infectious Disease Management</div>
  <div class="guide-id">ID: GD-053</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Isolation protocols, epidemic response, contact tracing, quarantine, vector control, and antibiotic stewardship.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2535,20 +2187,16 @@
  <a href="ink-pigment-chemistry.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Ink &amp; Pigment Chemistry</div>
  <div class="guide-id">ID: GD-184</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Iron gall ink, carbon black, Prussian blue, natural pigments, binders, grinding, and printing ink formulation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2558,20 +2206,16 @@
  <a href="insect-farming.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦗</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Insect Farming &amp; Protein</div>
  <div class="guide-id">ID: GD-090</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Cricket, mealworm, and black soldier fly farming. Feed conversion, harvesting, processing, and nutritional profiles.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2581,20 +2225,16 @@
  <a href="insulation-weatherproofing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪟</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Insulation &amp; Weatherproofing</div>
  <div class="guide-id">ID: GD-106</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Insulation materials, weatherproofing techniques, thermal efficiency, moisture barriers, and climate control methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2604,20 +2244,16 @@
  <a href="insulin-extraction.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💉</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Insulin Extraction &amp; Purification</div>
  <div class="guide-id">ID: GD-059</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Banting-Best historical method for diabetic life support. Animal pancreas sourcing, acid-alcohol extraction, potency testing, cold storage.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2627,20 +2263,16 @@
  <a href="irrigation-water.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Irrigation &amp; Water Management</div>
  <div class="guide-id">ID: GD-074</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Irrigation systems, water distribution, canal construction, soil moisture management, and sustainable water usage.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2650,20 +2282,16 @@
  <a href="justice-law.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚖️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Justice &amp; Legal Systems</div>
  <div class="guide-id">ID: GD-197</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Common law, dispute resolution, community courts, contracts, property rights, criminal justice, and constitutional foundations.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2673,20 +2301,16 @@
  <a href="knots-rigging.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🪢</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Knots, Rope &amp; Rigging</div>
  <div class="guide-id">ID: GD-124</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Essential knots, rope making, splicing, block and tackle, rigging systems, lashing, and net making.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2696,20 +2320,16 @@
  <a href="leather-tanning.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Leather Tanning &amp; Leatherworking</div>
  <div class="guide-id">ID: GD-126</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hide preparation, tanning methods, vegetable tanning, leather working, tool making, armor, and finished products.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2719,20 +2339,16 @@
  <a href="lens-grinding.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Lens Grinding &amp; Optics</div>
  <div class="guide-id">ID: GD-177</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Optical fundamentals, grinding compounds, lens polishing, telescope and microscope construction, spectacles</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2742,20 +2358,16 @@
  <a href="library-classification.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📚</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Library Science &amp; Classification</div>
  <div class="guide-id">ID: GD-207</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Dewey Decimal system, card catalogs, book repair &amp; preservation, lending systems, and oral knowledge preservation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2765,20 +2377,16 @@
  <a href="lime-cement.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Lime, Cement &amp; Mortar</div>
  <div class="guide-id">ID: GD-104</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lime production, cement manufacturing, mortar composition, concrete mixing, and binding materials from scratch.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2788,20 +2396,16 @@
  <a href="machine-tools.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🛠️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Machine Tools &amp; Workshop</div>
  <div class="guide-id">ID: GD-099</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lathe construction, milling, tool grinding, jigs and fixtures, precision measurement, workshop layout, and tool maintenance.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2811,20 +2415,16 @@
  <a href="magnet-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧲</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Magnet Production</div>
  <div class="guide-id">ID: GD-174</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Natural magnets, magnetization methods, electromagnets, compass construction, motors and generators</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2834,20 +2434,16 @@
  <a href="martial-arts-defense.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🥋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Martial Arts &amp; Self-Defense</div>
  <div class="guide-id">ID: GD-156</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Unarmed combat, improvised weapons, defensive techniques, training programs, de-escalation, and personal protection.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2857,20 +2453,16 @@
  <a href="mathematics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📐</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Mathematics &amp; Measurement</div>
  <div class="guide-id">ID: GD-159</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Arithmetic, geometry, trigonometry, measurement systems, surveying, estimation, and practical calculation methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2880,20 +2472,16 @@
  <a href="mechanical-drawing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📐</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Technical Drawing &amp; Drafting</div>
  <div class="guide-id">ID: GD-143</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Technical drawing standards, blueprints, CAD principles, architectural drafting, and engineering documentation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -2903,110 +2491,86 @@
  <a href="medications.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Essential Medications</div>
  <div class="guide-id">ID: GD-239</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Drug selection, dosing, administration, interactions, and storage for survival medical practice</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="first-aid.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🚨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">First Aid and Emergency Response</div>
  <div class="guide-id">ID: GD-232</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Comprehensive life-saving techniques for acute injuries and sudden illnesses in resource-limited environments</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="infection-control.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧼</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Infection Control</div>
  <div class="guide-id">ID: GD-235</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Practical protocols for preventing disease transmission and maintaining asepsis in resource-limited survival environments</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="medical-reference.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Medical &amp; Survival Medicine</div>
  <div class="guide-id">ID: GD-032</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">First aid, wound care, field surgery, common illness treatment, vital signs, medication references, and emergency protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="anatomy-oral.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Oral Anatomy</div>
  <div class="guide-id">ID: GD-221</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Understanding tooth structure, jaw biomechanics, and oral pathologies for survival dentistry</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="sterilization-methods.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧪</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Sterilization Methods</div>
  <div class="guide-id">ID: GD-250</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Techniques for achieving sterility in medical instruments and supplies in resource-limited and field environments</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3016,20 +2580,16 @@
  <a href="mental-health-counseling.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💚</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Mental Health &amp; Counseling</div>
  <div class="guide-id">ID: GD-043</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Crisis counseling, trauma processing, grief support, addiction recovery, community mental health, and psychological first aid.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3039,74 +2599,58 @@
  <a href="gunpowder.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Black Powder Production</div>
  <div class="guide-id">ID: GD-233</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Complete guide to saltpeter extraction, charcoal preparation, and black powder manufacture in survival situations</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="blacksmithing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚒️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Blacksmithing</div>
  <div class="guide-id">ID: GD-224</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Forge construction, temperature management, step-by-step forging techniques, tool manufacturing, heat treatment, and safety</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="bloomery-furnace.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bloomery Furnace Construction</div>
  <div class="guide-id">ID: GD-225</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Build functional iron-smelting furnace from clay and stone - time-tested design for iron bloom production and metallurgical fundamentals</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="metallurgy-basics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Metallurgy Fundamentals</div>
  <div class="guide-id">ID: GD-240</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Understanding metal physics and chemistry - crystal structure, phase diagrams, heat treatment, alloying, and material testing for tools and structures</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3116,20 +2660,16 @@
  <a href="metalworking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚒️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Metalworking &amp; Blacksmithing</div>
  <div class="guide-id">ID: GD-120</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Forge construction, basic metallurgy, tool making, heat treating, casting, and essential smithing techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3139,20 +2679,16 @@
  <a href="midwifery.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">👶</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Midwifery &amp; Childbirth</div>
  <div class="guide-id">ID: GD-041</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Prenatal care, labor stages, delivery techniques, postpartum care, newborn assessment, complications, and breastfeeding support.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3162,20 +2698,16 @@
  <a href="mining-materials.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⛏️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Mining &amp; Materials Processing</div>
  <div class="guide-id">ID: GD-161</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Ore identification, smelting, refining, charcoal production, alloys, cement &amp; concrete, and raw material sourcing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3185,20 +2717,16 @@
  <a href="mushroom-cultivation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🍄</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Mushroom Cultivation</div>
  <div class="guide-id">ID: GD-073</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Mushroom species selection, growing conditions, substrate preparation, fruiting, harvesting, and cultivation techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3208,20 +2736,16 @@
  <a href="music-theory.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Music Theory &amp; Instruments</div>
  <div class="guide-id">ID: GD-198</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Scales, harmony, rhythm, instrument building, notation, vocal training, ensemble performance, and music education.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3231,20 +2755,16 @@
  <a href="natural-building.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Natural Building Materials</div>
  <div class="guide-id">ID: GD-109</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Cob, adobe, rammed earth, straw bale, wattle-and-daub, earthen floors, natural plasters, and green building techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3254,20 +2774,16 @@
  <a href="navigation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧭</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Navigation &amp; Timekeeping</div>
  <div class="guide-id">ID: GD-140</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Celestial navigation, compass making, map reading, cartography, sundials, water clocks, and surveying.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3277,20 +2793,16 @@
  <a href="nbc-defense.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">☢️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">NBC Defense &amp; Fallout Protection</div>
  <div class="guide-id">ID: GD-151</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Nuclear, biological, and chemical hazards, fallout shelter design, radiation protection, decontamination, and survival protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3300,20 +2812,16 @@
  <a href="nitrogen-fixation.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🌱</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Nitrogen Fixation &amp; Fertilizer</div>
  <div class="guide-id">ID: GD-168</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Haber-Bosch ammonia synthesis, Ostwald process for nitric acid, biological fixation, and alternative nitrogen sources.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3323,20 +2831,16 @@
  <a href="obstetric-emergencies.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">👩‍⚕️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Obstetric Emergencies</div>
  <div class="guide-id">ID: GD-051</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Breech delivery, shoulder dystocia, postpartum hemorrhage, eclampsia, emergency C-section, neonatal resuscitation</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3346,20 +2850,16 @@
  <a href="oil-pressing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🫒</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Oil Pressing &amp; Extraction</div>
  <div class="guide-id">ID: GD-081</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Seed pressing, olive oil production, animal fats, oil filtration, press construction, and oil-based products.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3369,20 +2869,16 @@
  <a href="optics-vision.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">👓</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Optics &amp; Vision Care</div>
  <div class="guide-id">ID: GD-038</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lens grinding, eyeglass making, eye testing, vision correction, optical instruments, and ocular health without modern medicine.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3392,20 +2888,16 @@
  <a href="orthopedics-fractures.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Orthopedics &amp; Fracture Management</div>
  <div class="guide-id">ID: GD-049</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Fracture identification, splinting, traction, cast making, joint injuries, and spinal precautions</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3415,20 +2907,16 @@
  <a href="papermaking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📜</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Papermaking &amp; Printing</div>
  <div class="guide-id">ID: GD-125</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Fiber pulp papermaking, ink formulation, movable type, bookbinding, record keeping, and printing presses.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3438,20 +2926,16 @@
  <a href="parasitology-tropical.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Parasitology &amp; Tropical Diseases</div>
  <div class="guide-id">ID: GD-048</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Malaria, intestinal parasites, tropical fevers, vector control, and water-borne disease management</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3461,20 +2945,16 @@
  <a href="pcb-component-salvage.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">PCB Component Salvage</div>
  <div class="guide-id">ID: GD-210</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Desoldering capacitors, MOSFETs, voltage regulators. Component testing, precious metal recovery, and building circuits from salvage.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3484,20 +2964,16 @@
  <a href="pedagogy-curriculum.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📚</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pedagogy &amp; Curriculum Design</div>
  <div class="guide-id">ID: GD-202</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bloom&#039;s taxonomy, scaffolding, spaced repetition, one-room schoolhouse, apprenticeships, and competency assessment.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3507,20 +2983,16 @@
  <a href="pest-control.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪲</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pest Control &amp; IPM</div>
  <div class="guide-id">ID: GD-078</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Integrated pest management, natural pesticides, crop protection, beneficial insects, and sustainable farming practices.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3530,20 +3002,16 @@
  <a href="petroleum-refining.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🛢️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Petroleum Refining</div>
  <div class="guide-id">ID: GD-169</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Fractional distillation, product fractions (gasoline, kerosene, diesel), cracking, lubricants, and biofuel alternatives.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3553,20 +3021,16 @@
  <a href="pharmaceutical-production.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">💊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pharmaceutical Production</div>
  <div class="guide-id">ID: GD-045</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Aspirin from willow bark, penicillin cultivation, quinine extraction, morphine, atropine, digitalis — dosage and quality control.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3576,20 +3040,16 @@
  <a href="pharmacy-compounding.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pharmacy Compounding</div>
  <div class="guide-id">ID: GD-056</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Making pills, capsules, ointments, tinctures, suppositories, dosage calculations, and shelf-life extension.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3599,20 +3059,16 @@
  <a href="philosophy-ethics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📖</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Philosophy &amp; Ethics</div>
  <div class="guide-id">ID: GD-199</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Moral frameworks, ethical reasoning, philosophical traditions, critical thinking, logic, and applied ethics for community life.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3622,20 +3078,16 @@
  <a href="photography-documentation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Photography &amp; Documentation</div>
  <div class="guide-id">ID: GD-144</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Camera construction, film processing, light principles, optics, chemical photography, and visual documentation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3645,20 +3097,16 @@
  <a href="physics-machines.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Physics &amp; Simple Machines</div>
  <div class="guide-id">ID: GD-157</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Levers, pulleys, gears, inclined planes, hydraulics, pneumatics, mechanical advantage, and fundamental forces.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3668,38 +3116,30 @@
  <a href="plastic-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧫</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Plastic Production</div>
  <div class="guide-id">ID: GD-170</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bakelite synthesis, celluloid, casein plastic, polymer chemistry, molding techniques, and bioplastics from starch.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="plastic-remolding-systems.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">♻️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Plastic Remolding &amp; Recycling</div>
  <div class="guide-id">ID: GD-212</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Plastic identification (resin codes), HDPE/PP processing, DIY shredder &amp; injection molder construction, and mold making.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3709,20 +3149,16 @@
  <a href="plumbing-pipes.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🛠️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Plumbing &amp; Water Systems</div>
  <div class="guide-id">ID: GD-105</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Pipe materials, water distribution networks, drainage systems, leakage prevention, and hydraulic infrastructure.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3732,20 +3168,16 @@
  <a href="postal-service-establishment.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Postal Service &amp; Communication Networks</div>
  <div class="guide-id">ID: GD-205</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Relay runner systems, horse mail routes, dead drops, addressing standards, message encryption, and emergency signaling.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3755,20 +3187,16 @@
  <a href="pottery-ceramics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏺</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Pottery &amp; Ceramics</div>
  <div class="guide-id">ID: GD-103</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Clay preparation, hand throwing, kiln construction, glazing techniques, firing methods, and ceramic products.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3778,20 +3206,16 @@
  <a href="power-distribution.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Power Distribution &amp; Micro-Grids</div>
  <div class="guide-id">ID: GD-118</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">AC/DC distribution, transformers, conductor sizing, switchgear, grounding, metering, and micro-grid design.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3801,74 +3225,58 @@
  <a href="electrical-motors.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔌</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Electric Motors</div>
  <div class="guide-id">ID: GD-230</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Understanding and constructing AC, DC, universal, and stepper motors for power generation and mechanical work</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="electrical-wiring.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Electrical Wiring</div>
  <div class="guide-id">ID: GD-231</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Wire sizing, circuit design, fuse and breaker selection, grounding, junction boxes, outlet wiring, and electrical safety codes</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="electrical-generation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Power Generation</div>
  <div class="guide-id">ID: GD-229</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Generators, alternators, dynamos, wind turbines, micro-hydro systems, and voltage regulation for off-grid power</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="transistors.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🔌</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Transistors &amp; Semiconductors</div>
  <div class="guide-id">ID: GD-254</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Crystal radios, diode construction, transistor basics, amplifier circuits, simple logic gates, and component salvage techniques</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3878,38 +3286,30 @@
  <a href="precision-measurement.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📏</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Precision Measurement Standards</div>
  <div class="guide-id">ID: GD-171</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Reference standards, vernier calipers, micrometers, thermometers, barometers, and calibration from first principles.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="precision-measurement-tools.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📏</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Precision Measurement Tools</div>
  <div class="guide-id">ID: GD-215</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">THE bottleneck for industrial civilization. Surface plates, calipers, micrometers, gauge blocks, and calibration. Unlocks all advanced manufacturing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3919,20 +3319,16 @@
  <a href="primitive-technology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Primitive Technology &amp; Stone Age</div>
  <div class="guide-id">ID: GD-027</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Flint knapping, fire by friction, stone tools, bone tools, clay vessels, cordage, shelter from raw materials, and paleolithic skills.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3942,38 +3338,30 @@
  <a href="bone-tools.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦴</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Bone Tools</div>
  <div class="guide-id">ID: GD-226</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Master bone tool crafting: material selection, shaping techniques, hafting methods, and production of awls, needles, scrapers, points, and speciali...</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="stone-tools.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Stone Tool Making</div>
  <div class="guide-id">ID: GD-251</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Master flintknapping and stone tool production: stone selection, flaking techniques, grinding methods, edge types, hafting, and manufacture of cutt...</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -3983,20 +3371,16 @@
  <a href="printing-press.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🖨️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Printing Press &amp; Typography</div>
  <div class="guide-id">ID: GD-136</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Movable type casting, press construction, ink formulation, typesetting, bookbinding integration, and mass printing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4006,20 +3390,16 @@
  <a href="prosthetics-adaptive.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦿</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Prosthetics &amp; Adaptive Technology</div>
  <div class="guide-id">ID: GD-042</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Limb prosthetics, mobility aids, assistive devices, wheelchair construction, hearing aids, and rehabilitation techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4029,20 +3409,16 @@
  <a href="psychological-resilience.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Psychological Resilience</div>
  <div class="guide-id">ID: GD-203</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Crisis psychology, CISD protocol, conflict de-escalation, PTSD management, morale, and community rituals.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4052,20 +3428,16 @@
  <a href="psychology-morale.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Psychology &amp; Group Dynamics</div>
  <div class="guide-id">ID: GD-192</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Crisis psychology, grief, trauma, leadership, motivation, conflict resolution, group decision-making, and mental resilience.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4075,20 +3447,16 @@
  <a href="quick-reference.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Quick Reference Cards</div>
  <div class="guide-id">ID: GD-218</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">One-screen emergency cards: CPR, choking, bleeding, ORS, water ratios, fire starting, Morse code. Print and laminate.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4098,20 +3466,16 @@
  <a href="reading-order.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📖</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Reading Order — Zero to Current</div>
  <div class="guide-id">ID: GD-217</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Phased action plan: what to read and do first, from day zero through electrification. The walkthrough for rebuilding.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4121,74 +3485,58 @@
  <a href="abrasives-manufacturing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔨</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Abrasives Manufacturing</div>
  <div class="guide-id">ID: GD-220</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Creating grinding, polishing, and honing materials for tool maintenance and precision work</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="batteries.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔋</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Battery Construction</div>
  <div class="guide-id">ID: GD-222</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Build electrical power from chemical reactions - lead-acid, voltaic piles, and zinc-copper cells for off-grid electricity</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="cultural-practices-cohesion.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🤝</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Cultural Practices &amp; Community Cohesion</div>
  <div class="guide-id">ID: GD-228</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Building shared meaning, ritual, and identity in post-collapse communities</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="seals-gaskets.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔩</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Seal &amp; Gasket Manufacturing</div>
  <div class="guide-id">ID: GD-248</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Creating and maintaining seals for industrial systems</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4198,20 +3546,16 @@
  <a href="refrigeration-cooling.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">❄️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Refrigeration &amp; Cooling</div>
  <div class="guide-id">ID: GD-079</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Ice production, evaporative cooling, ice houses, root cellaring alternatives, and thermal management systems.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4221,20 +3565,16 @@
  <a href="storage-management.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📦</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Storage &amp; Material Management</div>
  <div class="guide-id">ID: GD-252</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Preserving food, fuel, chemicals, ammunition, and other critical materials safely and effectively</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4244,20 +3584,16 @@
  <a href="road-building.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🛤️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Road Building &amp; Paving</div>
  <div class="guide-id">ID: GD-111</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Road grading, gravel preparation, drainage, macadam technique, cobblestone, and transportation route planning.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4267,38 +3603,30 @@
  <a href="rubber-latex.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌳</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Rubber &amp; Latex Processing</div>
  <div class="guide-id">ID: GD-134</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Latex harvesting, vulcanization, rubber products, seals, gaskets, tubing, waterproofing, and synthetic alternatives.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="rubber-vulcanization.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">♻️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Rubber &amp; Vulcanization</div>
  <div class="guide-id">ID: GD-138</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Natural rubber processing, sulfur vulcanization, tire reclaiming, gasket/seal making, and rubber-metal bonding.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4308,20 +3636,16 @@
  <a href="salt-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧂</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Salt Production</div>
  <div class="guide-id">ID: GD-076</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Salt evaporation, brine processing, mineral extraction, salt applications, preservation, and industrial uses.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4331,20 +3655,16 @@
  <a href="sanitation.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🚿</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Sanitation &amp; Public Health</div>
  <div class="guide-id">ID: GD-036</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Sewage systems, waste management, disease prevention, quarantine protocols, hygiene, and epidemic response.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4354,20 +3674,16 @@
  <a href="scrap-metal-identification.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔩</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Scrap Metal Identification</div>
  <div class="guide-id">ID: GD-181</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Spark testing, magnetic testing, density, chemical spot tests, hazardous material avoidance, and sorting.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4377,20 +3693,16 @@
  <a href="search-rescue.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔍</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Search &amp; Rescue Operations</div>
  <div class="guide-id">ID: GD-030</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Grid search patterns, rope rescue, water/avalanche rescue, wilderness tracking, and evacuation methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4400,20 +3712,16 @@
  <a href="search.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔍</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Full-Text Search</div>
  <div class="guide-id">ID: GD-219</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Search all 170,000+ lines across every guide. Find any topic, recipe, measurement, or procedure instantly.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4423,20 +3731,16 @@
  <a href="seed-vault.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌰</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Seed Vault &amp; Genetic Preservation</div>
  <div class="guide-id">ID: GD-086</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Seed saving techniques, viability testing, long-term storage, genetic diversity, seed banks, and crop preservation strategies.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4446,20 +3750,16 @@
  <a href="sewage-treatment.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚰</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Sewage Treatment Systems</div>
  <div class="guide-id">ID: GD-117</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Constructed wetlands, biogas digesters, composting toilets, septic systems, greywater treatment, and effluent testing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4469,20 +3769,16 @@
  <a href="shipbuilding-boats.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⛴️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Boat Building &amp; Watercraft</div>
  <div class="guide-id">ID: GD-100</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hull design, boat construction, sailing vessels, small craft, caulking, rigging, and launching procedures.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4492,20 +3788,16 @@
  <a href="shoemaking.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">👞</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Shoemaking &amp; Footwear</div>
  <div class="guide-id">ID: GD-127</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Shoe patterns, leather working, sole attachment, sizing, repair, insoles, and lasting techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4515,20 +3807,16 @@
  <a href="signals-communication.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📞</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Signals &amp; Communication</div>
  <div class="guide-id">ID: GD-142</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Signal systems, visual signaling, message transmission, telephone principles, and long-distance communication methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4538,20 +3826,16 @@
  <a href="slide-rule-nomography.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧮</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Slide Rules &amp; Nomography</div>
  <div class="guide-id">ID: GD-165</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Analog computation, slide rule construction/use, nomogram design, abacus, graphical methods, and look-up tables.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4561,20 +3845,16 @@
  <a href="small-engines.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Small Engines &amp; Mechanical Power</div>
  <div class="guide-id">ID: GD-114</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Internal combustion basics, gas engine repair, diesel fundamentals, fuel systems, ignition, and engine rebuilding.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4584,20 +3864,16 @@
  <a href="snowshoe-manufacturing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎿</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Snowshoe Manufacturing</div>
  <div class="guide-id">ID: GD-214</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Traditional wood frame &amp; rawhide construction, PVC pipe alternative, binding systems, sizing tables, and walking technique.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4607,20 +3883,16 @@
  <a href="soap-candles.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🕯️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Soap &amp; Candle Making</div>
  <div class="guide-id">ID: GD-129</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lye production, soap making methods, candle wax sources, wick making, and lighting production.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4630,20 +3902,16 @@
  <a href="solar-technology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">☀️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Solar Technology</div>
  <div class="guide-id">ID: GD-108</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Solar heating, solar cooking, photovoltaic principles, thermal storage, and solar-powered systems from basic to advanced.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4653,20 +3921,16 @@
  <a href="solvents-distillation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧪</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Solvents &amp; Distillation</div>
  <div class="guide-id">ID: GD-179</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Turpentine, ethanol, methanol, acetone, ether production. Fractional distillation, safety, and solvent recovery.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4676,74 +3940,58 @@
  <a href="microscopy.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Microscopy &amp; Magnification</div>
  <div class="guide-id">ID: GD-241</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Building and using microscopes for medical diagnosis, water quality testing, and scientific observation</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="mortuary-science.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚱️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Mortuary Science &amp; Death Care</div>
  <div class="guide-id">ID: GD-242</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Respectful, sanitary preparation of human remains in post-collapse society</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="nutrition-deficiency-diseases.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🍎</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Nutrition Science &amp; Deficiency Diseases</div>
  <div class="guide-id">ID: GD-243</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Off-Grid Civilization Compendium</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="orthodontics-survival.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🦷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Survival Orthodontics</div>
  <div class="guide-id">ID: GD-244</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Emergency management of orthodontic appliances, wire breakage, bracket failure, and pain management in resource-limited environments</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4753,20 +4001,16 @@
  <a href="spices-seasonings.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌶️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Spices &amp; Seasonings</div>
  <div class="guide-id">ID: GD-084</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Growing spice plants, drying, grinding, blending, salt curing, herb gardens, and flavor extraction techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4776,20 +4020,16 @@
  <a href="spring-manufacturing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔩</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Spring Manufacturing</div>
  <div class="guide-id">ID: GD-175</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Coil springs, leaf springs, clock springs, spring steel identification, heat treatment, design calculations</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4799,20 +4039,16 @@
  <a href="standardized-skill-testing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📝</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Skill Testing &amp; Certification</div>
  <div class="guide-id">ID: GD-209</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Medical competency exams, engineering certification, trade testing, apprenticeship standards, and credential fraud prevention.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4822,20 +4058,16 @@
  <a href="steam-engines.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🚂</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Steam Engines &amp; Power Generation</div>
  <div class="guide-id">ID: GD-102</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Steam engine design, boiler construction, thermodynamics, power transmission, pump design, and industrial applications.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4845,20 +4077,16 @@
  <a href="steel-making.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Steel Making</div>
  <div class="guide-id">ID: GD-119</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bloomery/blast furnace, wrought vs cast iron, crucible steel, Bessemer process, heat treatment, and alloy selection.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4868,20 +4096,16 @@
  <a href="storytelling-theater.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🎭</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Storytelling &amp; Theater</div>
  <div class="guide-id">ID: GD-200</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Oral tradition, narrative craft, puppetry, stage design, playwriting, community theater, and performance arts.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4891,20 +4115,16 @@
  <a href="sugar-sweeteners.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🍯</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Sugar &amp; Sweeteners</div>
  <div class="guide-id">ID: GD-082</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Sugar cane processing, beet sugar, maple syrup, honey, sorghum syrup, and natural sweetener extraction methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4914,20 +4134,16 @@
  <a href="sulfuric-acid.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚗️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Sulfuric Acid Production</div>
  <div class="guide-id">ID: GD-167</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">The &quot;king of chemicals&quot; — lead chamber and contact processes, V₂O₅ catalyst, safety protocols, and industrial applications.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4937,20 +4153,16 @@
  <a href="surgery-field.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">🩺</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Field Surgery &amp; Emergency Procedures</div>
  <div class="guide-id">ID: GD-039</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Wound debridement, suturing, fracture reduction, amputation protocols, anesthesia, surgical instruments, and sterile technique.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4960,20 +4172,16 @@
  <a href="survival-basics.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">🔥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Survival Basics &amp; First 72 Hours</div>
  <div class="guide-id">ID: GD-023</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Shelter building, fire starting, water finding, signaling, priorities of survival, psychology of crisis, and immediate action plans.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -4983,20 +4191,16 @@
  <a href="suture-material-production.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Suture Material Production</div>
  <div class="guide-id">ID: GD-060</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Making surgical thread from catgut, silk, and cotton. Needle manufacture, sterilization protocols, and wound closure alternatives.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5006,20 +4210,16 @@
  <a href="technology-roadmap.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🗺️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Technology Roadmap</div>
  <div class="guide-id">ID: GD-216</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">The master plan: what to build and in what order, from stone tools to electricity, organized by era with dependencies mapped.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5029,20 +4229,16 @@
  <a href="telecommunications.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Telecommunications</div>
  <div class="guide-id">ID: GD-149</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Mesh networks, optical signaling, relay stations, antenna theory, encryption, and community network planning.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5052,20 +4248,16 @@
  <a href="telegraph-telephone.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Telegraph &amp; Telephone</div>
  <div class="guide-id">ID: GD-146</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Telegraph construction, Morse code systems, telephone principles, switchboard design, wire networks, and long-distance comms.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5075,20 +4267,16 @@
  <a href="textiles.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Textiles &amp; Fiber Arts</div>
  <div class="guide-id">ID: GD-121</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Spinning, weaving, knitting, natural dyes, fiber processing, loom construction, and clothing repair.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5098,20 +4286,16 @@
  <a href="thatching-roofing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🏠</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Thatching &amp; Roofing</div>
  <div class="guide-id">ID: GD-112</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Thatch materials, ridge work, shingle making, slate roofing, waterproofing, roof framing, and long-lasting roof systems.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5121,20 +4305,16 @@
  <a href="tire-recycling.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔄</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Tire Recycling &amp; Repurposing</div>
  <div class="guide-id">ID: GD-213</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Cutting sandal soles, making buckets, roofing shingles, rubber gaskets, earthship walls, and vulcanized repair patches.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5144,20 +4324,16 @@
  <a href="tobacco-stimulants.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Tobacco, Coffee &amp; Tea</div>
  <div class="guide-id">ID: GD-077</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Tobacco cultivation and curing, coffee roasting, tea processing, stimulant crops, and fermentation techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5167,20 +4343,16 @@
  <a href="toxicology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">☠️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Toxicology &amp; Poison Management</div>
  <div class="guide-id">ID: GD-054</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Poison identification, antidotes, toxidromes, activated charcoal, venomous animals, and decontamination.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5190,56 +4362,44 @@
  <a href="internal-combustion.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">⚙️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Internal Combustion Engines</div>
  <div class="guide-id">ID: GD-236</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">4-stroke and 2-stroke cycles, fuel systems, ignition, timing, lubrication, troubleshooting, and alternative fuels</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="railroads.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚂</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Railroad Construction &amp; Operation</div>
  <div class="guide-id">ID: GD-247</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Building and operating rail systems for efficient heavy transport in resource-limited contexts</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="vehicle-conversion.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🚗</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Vehicle Conversion</div>
  <div class="guide-id">ID: GD-255</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Engine swaps, fuel conversion (gasoline to wood gas, biodiesel, alcohol), and electric conversion basics</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5249,20 +4409,16 @@
  <a href="transportation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⛵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Transportation &amp; Infrastructure</div>
  <div class="guide-id">ID: GD-097</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Carts, wagons, boats, sailing, road building, bridges, canals, pack saddles, and bicycle mechanics.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5272,20 +4428,16 @@
  <a href="trapping-snares.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪤</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Trapping &amp; Snares</div>
  <div class="guide-id">ID: GD-154</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Trap design, snare construction, animal behavior, baiting, trap placement, ethics, and harvest techniques.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5295,20 +4447,16 @@
  <a href="../index.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📑</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Off-Grid Preparedness Compendium</div>
  <div class="guide-id">ID: IDX-01</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 16 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 16 min</span>
  </div>
  <p class="guide-description">Index and navigation hub for the survival guide collection.</p>
- <div class="guide-footer">
- <span>16 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5318,20 +4466,16 @@
  <a href="vaccine-production.html" class="guide-card" data-difficulty="advanced">
  <div class="guide-header">
  <div class="guide-icon">💉</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Vaccine Production &amp; Immunization</div>
  <div class="guide-id">ID: GD-044</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-advanced">Advanced</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Advanced</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Cowpox cultivation for smallpox immunity, tetanus antitoxin, rabies prevention, vaccination schedules, and community immunization programs.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5341,20 +4485,16 @@
  <a href="vacuum-technology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚡</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Vacuum Technology</div>
  <div class="guide-id">ID: GD-176</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hand vacuum pumps, mercury barometers, vacuum distillation, vacuum tubes, sealing techniques</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5364,38 +4504,30 @@
  <a href="veterinary-obstetrics.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐮</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Veterinary Obstetrics</div>
  <div class="guide-id">ID: GD-091</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Livestock dystocia, malpresentation correction, field C-sections, colostrum management, and neonatal resuscitation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="veterinary-parasitology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔬</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Veterinary Parasitology</div>
  <div class="guide-id">ID: GD-092</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">McMaster fecal egg counts, FAMACHA scoring, dewormer classes, pasture rotation, and dip tank construction.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5405,20 +4537,16 @@
  <a href="veterinary.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐾</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Veterinary Medicine</div>
  <div class="guide-id">ID: GD-037</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Animal diagnosis, treatment protocols, surgery, parasites, infectious diseases, preventive care, and livestock health management.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5428,20 +4556,16 @@
  <a href="vinegar-ferments.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🫙</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Vinegar &amp; Fermented Condiments</div>
  <div class="guide-id">ID: GD-083</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Vinegar production, fermented sauces, pickled preserves, mother cultures, and condiment recipes from scratch.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5451,20 +4575,16 @@
  <a href="vision-correction-optometry.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">👓</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Vision Correction &amp; Field Optometry</div>
  <div class="guide-id">ID: GD-062</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Lens grinding, eye testing, frame manufacturing, diopter calculations, and magnifying glass construction.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5474,20 +4594,16 @@
  <a href="warehousing-inventory.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">📦</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Warehousing &amp; Inventory</div>
  <div class="guide-id">ID: GD-204</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">FIFO, grain silos, root cellars, barrel cooperage, pest control, supply chain management, and record keeping.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5497,38 +4613,30 @@
  <a href="water-mills-windmills.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌊</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Water Mills &amp; Windmills</div>
  <div class="guide-id">ID: GD-113</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Waterwheel design, windmill construction, power transmission, gearing, millwright skills, and renewable mechanical power.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  <a href="water-purification.html" class="guide-card" data-difficulty="beginner">
  <div class="guide-header">
  <div class="guide-icon">💧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Water Purification</div>
  <div class="guide-id">ID: GD-035</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-beginner">Beginner</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Beginner</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Boiling, filtration, chemical treatment, solar disinfection, well construction, rainwater harvesting, and water testing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5538,20 +4646,16 @@
  <a href="waterproofing-textiles.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🧥</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Waterproofing Textiles</div>
  <div class="guide-id">ID: GD-137</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Oilskin, waxed fabric, rubberized cloth, tar/pitch treatment, seam sealing, and leather waterproofing methods.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5561,20 +4665,16 @@
  <a href="weapons-defense.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🛡️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Weapons &amp; Defense</div>
  <div class="guide-id">ID: GD-150</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Bow making, crossbows, fortification, perimeter security, hunting weapons, traps, community defense, and conflict de-escalation.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5584,20 +4684,16 @@
  <a href="weather-geology.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🌦️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Weather &amp; Geology</div>
  <div class="guide-id">ID: GD-026</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Weather forecasting without instruments, cloud identification, natural disaster prep, soil science, and seasonal patterns.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5607,20 +4703,16 @@
  <a href="weights-measures-standards.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">⚖️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Weights, Measures &amp; Standards</div>
  <div class="guide-id">ID: GD-166</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Creating standard meter/kilogram, balance construction, calibration, surveying baselines, and conversion tables.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5630,20 +4722,16 @@
  <a href="well-drilling.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">💧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Well Drilling &amp; Water Access</div>
  <div class="guide-id">ID: GD-098</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Well location, drilling methods, pumps, spring development, groundwater assessment, maintenance, and water testing.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5653,20 +4741,16 @@
  <a href="wine-brewing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🍷</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Wine, Brewing &amp; Distillation</div>
  <div class="guide-id">ID: GD-072</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Wine fermentation, beer brewing, spirits distillation, fermentation control, equipment, aging, and quality assessment.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5676,20 +4760,16 @@
  <a href="winter-survival-systems.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">❄️</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Winter Survival Systems</div>
  <div class="guide-id">ID: GD-024</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Staying alive in -40°F Minnesota winters. Layered clothing, snow shelters, hypothermia treatment, fire in snow, and vehicle survival.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5699,20 +4779,16 @@
  <a href="wire-drawing.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🔧</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Wire Drawing &amp; Cable Production</div>
  <div class="guide-id">ID: GD-173</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Draw plate construction, wire drawing techniques, insulation, cable making, and specialized wire production</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5722,20 +4798,16 @@
  <a href="wood-distillation.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Wood Distillation &amp; Pyrolysis</div>
  <div class="guide-id">ID: GD-188</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Extracting methanol, acetone, tar, and charcoal from wood. Retort construction, product separation, wood gas for engines.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5745,20 +4817,16 @@
  <a href="woodcarving-furniture.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🪵</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Woodcarving &amp; Furniture</div>
  <div class="guide-id">ID: GD-107</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Hand carving techniques, furniture design, joinery, finishes, wood selection, and decorative woodworking.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
@@ -5768,20 +4836,16 @@
  <a href="zoonotic-disease.html" class="guide-card" data-difficulty="intermediate">
  <div class="guide-header">
  <div class="guide-icon">🐄</div>
- <div style="flex: 1;">
+ <div>
  <div class="guide-title">Zoonotic Disease Control</div>
  <div class="guide-id">ID: GD-057</div>
  </div>
  </div>
  <div class="guide-meta">
- <span class="badge badge-difficulty badge-intermediate">Intermediate</span>
- <span class="badge badge-time">⏱ 5 min</span>
+ <span class="level">Intermediate</span>
+ <span>⏱ 5 min</span>
  </div>
  <p class="guide-description">Animal-to-human disease transmission, quarantine, carcass disposal, slaughterhouse hygiene, and PPE protocols.</p>
- <div class="guide-footer">
- <span>5 min read</span>
- <span style="color: var(--accent2);">→ Learn More</span>
- </div>
  </a>
  </div>
  </div>
