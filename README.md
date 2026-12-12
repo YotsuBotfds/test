@@ -12,6 +12,10 @@ reports missing local files. The size check enforces the original budgets.
 After adding or renaming site files, run `npm run build:cache` and review
 the generated service worker change before committing it.
 
+The service worker saves the shell at installation. Save guide categories
+while online and check them offline before use. Each site manages its own
+caches. Local development on localhost disables automatic registration.
+
 ## Local test server
 
 A simple Express.js server for local testing of static files and basic APIs.

@@ -1,8 +1,10 @@
-const CACHE_VERSION = 'v21';
-const CORE_CACHE = `core-${CACHE_VERSION}`;
-const GUIDES_CACHE = `guides-${CACHE_VERSION}`;
-const DATA_CACHE = `data-${CACHE_VERSION}`;
-const DYNAMIC_CACHE = `dynamic-${CACHE_VERSION}`;
+const CACHE_VERSION = 'v22';
+// CacheStorage is origin-wide, including neighboring GitHub Pages projects.
+const CACHE_PREFIX = `zth:${self.registration.scope}:`;
+const CORE_CACHE = `${CACHE_PREFIX}core-${CACHE_VERSION}`;
+const GUIDES_CACHE = `${CACHE_PREFIX}guides-${CACHE_VERSION}`;
+const DATA_CACHE = `${CACHE_PREFIX}data-${CACHE_VERSION}`;
+const DYNAMIC_CACHE = `${CACHE_PREFIX}dynamic-${CACHE_VERSION}`;
 
 // Core shell files to cache on install
 const CORE_CACHE_URLS = [
@@ -14,8 +16,13 @@ const CORE_CACHE_URLS = [
   './assets/icon-512.png',
   // All ES module JS files (each import is a separate HTTP request)
   './js/app.js',
+  './js/init.js',
+  './js/toc.js',
+  './js/utils.js',
   './js/analytics.js',
   './js/cards.js',
+  './js/collections.js',
+  './js/progression.js',
   './js/config.js',
   './js/error-tracking.js',
   './js/error-viewer.js',
@@ -113,7 +120,7 @@ async function trimCache(cacheName, maxEntries) {
  */
 async function cleanExpiredCaches() {
   try {
-    const cacheNames = await caches.keys();
+    const cacheNames = [DATA_CACHE, GUIDES_CACHE, DYNAMIC_CACHE];
     const now = Date.now();
 
     for (const cacheName of cacheNames) {
@@ -139,6 +146,36 @@ async function cleanExpiredCaches() {
   }
 }
 
+// A full or unavailable browser cache must not turn a good network reply into a failure.
+async function cacheResponse(cacheName, request, response) {
+  try {
+    const cache = await caches.open(cacheName);
+    await cache.put(request, response.clone());
+  } catch (error) {
+    console.warn('[SW] Could not cache response', error);
+  }
+}
+
+// Ignore stale core entries from earlier, unscoped workers. Keep existing
+// category downloads readable for this URL until the user refreshes them.
+async function matchCurrent(request, cacheName) {
+  const current = await caches.match(request, { cacheName });
+  if (current) return current;
+  if (cacheName !== CORE_CACHE) {
+    const core = await caches.match(request, { cacheName: CORE_CACHE });
+    if (core) return core;
+  }
+  if (cacheName === GUIDES_CACHE) {
+    for (const name of await caches.keys()) {
+      if (name.startsWith(`offline-category-${self.registration.scope}:`) ||
+          name.startsWith('offline-category-v1-')) {
+        const saved = await caches.match(request, { cacheName: name });
+        if (saved) return saved;
+      }
+    }
+  }
+}
+
 /**
  * Fetch with network-first strategy
  */
@@ -147,15 +184,14 @@ async function networkFirst(request, cacheName) {
     const networkResponse = await fetch(request);
 
     if (networkResponse && networkResponse.status === 200) {
-      const cache = await caches.open(cacheName);
-      cache.put(request, networkResponse.clone());
+      await cacheResponse(cacheName, request, networkResponse);
       logCacheEvent(cacheName, request.url, 'NETWORK_HIT');
     }
 
     return networkResponse;
   } catch (error) {
     logCacheEvent(cacheName, request.url, 'NETWORK_FAIL');
-    const cachedResponse = await caches.match(request);
+    const cachedResponse = await matchCurrent(request, cacheName);
 
     if (cachedResponse) {
       logCacheEvent(cacheName, request.url, 'CACHE_HIT');
@@ -164,7 +200,7 @@ async function networkFirst(request, cacheName) {
 
     // Return offline page only for navigation requests
     if (request.mode === 'navigate') {
-      return caches.match('./index.html');
+      return caches.match('./index.html', { cacheName: CORE_CACHE });
     }
 
     throw error;
@@ -176,7 +212,7 @@ async function networkFirst(request, cacheName) {
  */
 async function cacheFirst(request, cacheName) {
   try {
-    const cachedResponse = await caches.match(request);
+    const cachedResponse = await matchCurrent(request, cacheName);
 
     if (cachedResponse) {
       logCacheEvent(cacheName, request.url, 'CACHE_HIT');
@@ -187,8 +223,7 @@ async function cacheFirst(request, cacheName) {
     const networkResponse = await fetch(request);
 
     if (networkResponse && networkResponse.status === 200) {
-      const cache = await caches.open(cacheName);
-      cache.put(request, networkResponse.clone());
+      await cacheResponse(cacheName, request, networkResponse);
       await trimCache(cacheName, MAX_CACHE_ENTRIES);
     }
 
@@ -198,7 +233,7 @@ async function cacheFirst(request, cacheName) {
 
     // Return offline page only for navigation requests
     if (request.mode === 'navigate') {
-      return caches.match('./index.html');
+      return caches.match('./index.html', { cacheName: CORE_CACHE });
     }
 
     throw error;
@@ -210,12 +245,11 @@ async function cacheFirst(request, cacheName) {
  */
 async function staleWhileRevalidate(request, cacheName) {
   try {
-    const cachedResponse = await caches.match(request);
+    const cachedResponse = await matchCurrent(request, cacheName);
 
-    const fetchPromise = fetch(request).then(networkResponse => {
+    const fetchPromise = fetch(request).then(async networkResponse => {
       if (networkResponse && networkResponse.status === 200) {
-        const cache = caches.open(cacheName);
-        cache.then(c => c.put(request, networkResponse.clone()));
+        await cacheResponse(cacheName, request, networkResponse);
       }
       return networkResponse;
     }).catch(() => {
@@ -238,7 +272,7 @@ async function staleWhileRevalidate(request, cacheName) {
 
     // Return offline page only for navigation requests
     if (request.mode === 'navigate') {
-      return caches.match('./index.html');
+      return caches.match('./index.html', { cacheName: CORE_CACHE });
     }
 
     throw error;
@@ -321,9 +355,10 @@ self.addEventListener('activate', (event) => {
       try {
         // Delete old caches
         const cacheNames = await caches.keys();
-        const cachesToDelete = cacheNames.filter(name => {
-          return !name.includes(CACHE_VERSION);
-        });
+        const active = new Set([CORE_CACHE, GUIDES_CACHE, DATA_CACHE, DYNAMIC_CACHE]);
+        const cachesToDelete = cacheNames.filter(name =>
+          name.startsWith(CACHE_PREFIX) && !active.has(name)
+        );
 
         await Promise.all(
           cachesToDelete.map(cacheName => {
@@ -361,6 +396,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(event.request.url);
+  if (!url.href.startsWith(self.registration.scope)) return;
 
   // Determine caching strategy based on URL
   let strategy;
@@ -368,7 +404,7 @@ self.addEventListener('fetch', (event) => {
 
   try {
     // Network-first for main index.html (want latest version)
-    if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+    if (url.href === self.registration.scope || url.pathname.endsWith('/index.html')) {
       strategy = networkFirst;
       cacheName = CORE_CACHE;
     }
@@ -415,7 +451,7 @@ self.addEventListener('fetch', (event) => {
 
         // Return offline page only for navigation requests
         if (event.request.mode === 'navigate') {
-          return caches.match('./index.html').catch(() => {
+          return caches.match('./index.html', { cacheName: CORE_CACHE }).catch(() => {
             return new Response(
               '<!DOCTYPE html><html><body><h1>Offline</h1><p>App is currently offline</p></body></html>',
               { headers: { 'Content-Type': 'text/html' } }
@@ -436,7 +472,7 @@ self.addEventListener('fetch', (event) => {
     // Return offline page only for navigation requests
     if (event.request.mode === 'navigate') {
       event.respondWith(
-        caches.match('./index.html').catch(() => {
+        caches.match('./index.html', { cacheName: CORE_CACHE }).catch(() => {
           return new Response(
             '<!DOCTYPE html><html><body><h1>Offline</h1><p>App is currently offline</p></body></html>',
             { headers: { 'Content-Type': 'text/html' } }

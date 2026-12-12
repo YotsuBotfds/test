@@ -55,7 +55,7 @@ jobs:
 
       - name: Build cache validation
         run: npm run build:cache
-        continue-on-error: true
+        continue-on-error: false
 
       - name: Report CI results
         if: always()

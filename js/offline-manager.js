@@ -4,7 +4,8 @@
  * Uses Cache API to store guides by category
  */
 
-const OFFLINE_CACHE_PREFIX = 'offline-category-';
+// Category downloads are scoped to this site, even on a shared Pages origin.
+const OFFLINE_CACHE_PREFIX = `offline-category-${new URL('./', document.baseURI).href}:`;
 const OFFLINE_CACHE_VERSION = 'v1';
 const CATEGORY_METADATA_KEY = 'offline-manager-categories';
 
