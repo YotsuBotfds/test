@@ -80,8 +80,8 @@ function findBrokenLinks(filePath, content) {
   const brokenLinks = [];
   const fileName = path.basename(filePath);
 
-  // Find all href attributes
-  const hrefRegex = /href=["']([^"']+)["']/g;
+  // Check quoted href and src attributes
+  const hrefRegex = /\s(?:href|src)=["']([^"']+)["']/g;
   let match;
 
   while ((match = hrefRegex.exec(content)) !== null) {
@@ -152,10 +152,12 @@ function validate() {
     console.log('  ✓ No broken internal links detected');
   } else {
     console.error(`  Broken internal links: ${totalBrokenLinks.length}`);
-    // Report only first 10 broken links to avoid spam
+    // Count every failure and keep the inline preview short.
     const linksToReport = totalBrokenLinks.slice(0, 10);
-    for (const link of linksToReport) {
+    for (const link of totalBrokenLinks) {
       errors.push(`Broken link in ${link.fileName}: ${link.href}`);
+    }
+    for (const link of linksToReport) {
       console.error(`  ✗ Broken link in ${link.fileName}: ${link.href}`);
     }
 
