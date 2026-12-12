@@ -44,6 +44,7 @@ import * as storage from '../js/storage.js';
 
 describe('Storage Module', () => {
   beforeEach(() => {
+    globalThis.localStorage = mockStorage;
     mockStorage.clear();
   });
 

@@ -10,13 +10,13 @@
  *  3. Validate all guide HTML files exist and have valid structure
  *  4. Report build statistics (file counts, total sizes)
  *  5. Report dead links in guides.json and HTML files
- *  6. Clean up temporary files
  *
  * Usage: node scripts/build.js
  */
 
 const fs = require('fs');
 const path = require('path');
+const { localLink } = require('./local-link.cjs');
 const { execSync } = require('child_process');
 
 const projectRoot = path.resolve(__dirname, '..');
@@ -25,7 +25,6 @@ const cssDir = path.join(projectRoot, 'css');
 const dataDir = path.join(projectRoot, 'data');
 const guidesJsonPath = path.join(dataDir, 'guides.json');
 const jsDir = path.join(projectRoot, 'js');
-const tempStatsFile = path.join('/tmp', 'build_stats.json');
 
 let buildErrors = [];
 let buildWarnings = [];
@@ -288,27 +287,9 @@ function checkDeadLinks() {
 
       while ((match = hrefRegex.exec(content)) !== null) {
         const href = match[1];
-
-        // Skip external links, anchors, mailto, data URIs, javascript
-        if (href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:') ||
-            href.startsWith('data:') || href.startsWith('javascript:') || href.includes('${')) {
-          continue;
-        }
-
-        // Resolve path
-        let targetPath;
-        if (href.startsWith('./')) {
-          targetPath = path.join(projectRoot, href.substring(2));
-        } else if (href.startsWith('../')) {
-          // For relative paths like ../css/shared.css, resolve from guides directory
-          targetPath = path.normalize(path.join(guidesDir, href));
-        } else if (href.startsWith('/')) {
-          targetPath = path.join(projectRoot, href.substring(1));
-        } else {
-          targetPath = path.join(guidesDir, href);
-        }
-
-        if (!fs.existsSync(targetPath)) {
+        const targetPath = localLink(projectRoot, filePath, href);
+        if (targetPath === null) continue;
+        if (!targetPath || !fs.existsSync(targetPath)) {
           totalBrokenLinks.push({ file, href });
           buildWarnings.push(`Broken link in ${file}: ${href}`);
         }
@@ -408,19 +389,6 @@ function gatherStatistics() {
 }
 
 /**
- * Clean up temporary files
- */
-function cleanup() {
-  try {
-    if (fs.existsSync(tempStatsFile)) {
-      fs.unlinkSync(tempStatsFile);
-    }
-  } catch (error) {
-    // Ignore cleanup errors
-  }
-}
-
-/**
  * Main build process
  */
 function build() {
@@ -476,12 +444,10 @@ function build() {
     console.log(`  Tasks completed: ${successCount}/${tasks.length}`);
     console.log(`  Build time: ${Date.now() - stats.startTime}ms`);
     console.log('==========================================');
-    cleanup();
     process.exit(0);
   } else {
     console.error('✗ Build failed with errors');
     console.log('==========================================');
-    cleanup();
     process.exit(1);
   }
 }
