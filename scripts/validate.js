@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { localLink } = require('./local-link.cjs');
 
 const projectRoot = path.resolve(__dirname, '..');
 const guidesDir = path.join(projectRoot, 'guides');
@@ -79,48 +80,15 @@ function findBrokenLinks(filePath, content) {
   const brokenLinks = [];
   const fileName = path.basename(filePath);
 
-  // Find all href attributes
-  const hrefRegex = /href=["']([^"']+)["']/g;
+  // Check quoted href and src attributes
+  const hrefRegex = /\s(?:href|src)=["']([^"']+)["']/g;
   let match;
 
   while ((match = hrefRegex.exec(content)) !== null) {
     const href = match[1];
-
-    // Skip external links, anchors, and mailto
-    if (href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:')) {
-      continue;
-    }
-
-    // Skip data URIs
-    if (href.startsWith('data:')) {
-      continue;
-    }
-
-    // Skip template literals
-    if (href.includes('${') || href.includes('}}')) {
-      continue;
-    }
-
-    // Skip javascript: links
-    if (href.startsWith('javascript:')) {
-      continue;
-    }
-
-    // Resolve relative path
-    let targetPath;
-    if (href.startsWith('./')) {
-      targetPath = path.join(projectRoot, href.substring(2));
-    } else if (href.startsWith('../')) {
-      targetPath = path.normalize(path.join(path.dirname(filePath), href));
-    } else if (href.startsWith('/')) {
-      targetPath = path.join(projectRoot, href.substring(1));
-    } else {
-      // Relative to guides directory
-      targetPath = path.join(guidesDir, href);
-    }
-
-    // Check if target exists
-    if (!fs.existsSync(targetPath)) {
+    const targetPath = localLink(projectRoot, filePath, href);
+    if (targetPath === null) continue;
+    if (!targetPath || !fs.existsSync(targetPath)) {
       brokenLinks.push({ href, targetPath, fileName });
     }
   }
@@ -183,10 +151,13 @@ function validate() {
   if (totalBrokenLinks.length === 0) {
     console.log('  ✓ No broken internal links detected');
   } else {
-    // Report only first 10 broken links to avoid spam
+    console.error(`  Broken internal links: ${totalBrokenLinks.length}`);
+    // Count every failure and keep the inline preview short.
     const linksToReport = totalBrokenLinks.slice(0, 10);
-    for (const link of linksToReport) {
+    for (const link of totalBrokenLinks) {
       errors.push(`Broken link in ${link.fileName}: ${link.href}`);
+    }
+    for (const link of linksToReport) {
       console.error(`  ✗ Broken link in ${link.fileName}: ${link.href}`);
     }
 

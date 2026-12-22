@@ -197,6 +197,7 @@ import * as storage from '../js/storage.js';
 
 describe('UI Module - Core Functionality', () => {
   beforeEach(() => {
+    globalThis.localStorage = mockStorage;
     mockStorage.clear();
   });
 

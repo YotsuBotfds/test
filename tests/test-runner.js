@@ -148,13 +148,7 @@ function format(value) {
  * Handle assertion result
  */
 function assertion(passed, message) {
-  totalTests++;
-  if (passed) {
-    passedTests++;
-  } else {
-    failedTests++;
-    throw new Error(message);
-  }
+  if (!passed) throw new Error(message);
 }
 
 /**
@@ -253,45 +247,31 @@ async function runTests(testFiles) {
     allTests.push(...flattenSuite(suite));
   }
 
-  const failureMessages = [];
-
   for (const test of allTests) {
-    // Run beforeEach hooks
-    let skipped = false;
-    for (const before of test.befores) {
-      try {
-        await before();
-      } catch (error) {
-        console.log(`  ${colors.red}✗${colors.reset} ${test.name}`);
-        console.log(`    ${colors.red}Error in beforeEach: ${error.message}${colors.reset}`);
-        failedTests++;
-        totalTests++;
-        skipped = true;
-        break;
+    totalTests++;
+    let failure;
+    try {
+      for (const before of test.befores) await before();
+      await test.fn();
+    } catch (error) {
+      failure = { error };
+    } finally {
+      for (const after of test.afters) {
+        try {
+          await after();
+        } catch (error) {
+          failure ??= { error };
+        }
       }
     }
 
-    if (!skipped) {
-      // Run test
-      try {
-        await test.fn();
-        console.log(`  ${colors.green}✓${colors.reset} ${test.name}`);
-      } catch (error) {
-        console.log(`  ${colors.red}✗${colors.reset} ${test.name}`);
-        console.log(`    ${colors.red}${error.message}${colors.reset}`);
-        failureMessages.push(`${test.name}: ${error.message}`);
-        failedTests++;
-      }
-      totalTests++;
-    }
-
-    // Run afterEach hooks
-    for (const after of test.afters) {
-      try {
-        await after();
-      } catch (error) {
-        console.log(`    ${colors.yellow}Warning in afterEach: ${error.message}${colors.reset}`);
-      }
+    if (failure) {
+      failedTests++;
+      console.log(`  ${colors.red}✗${colors.reset} ${test.name}`);
+      console.log(`    ${colors.red}${failure.error?.message ?? failure.error}${colors.reset}`);
+    } else {
+      passedTests++;
+      console.log(`  ${colors.green}✓${colors.reset} ${test.name}`);
     }
   }
 
